@@ -1,0 +1,7 @@
+# Sembaruthi Pharmacy Detection Rules (Suricata / SIEM Logic)
+# Format: RULE_ID | ACTIVITY | LOG_SOURCE | CONDITION | THRESHOLD | WINDOW
+
+RULE-001 | brute_force | auth.log | external_ip AND event == "failed" | >= 10 failed logins | 10m
+RULE-002 | password_spray | auth.log | external_ip AND event == "failed" | >= 5 distinct users | 15m
+RULE-003 | credential_stuffing | access.log | external_ip AND method == "POST" AND path == "/login" AND status == 401 | >= 10 failed POSTs | 10m
+RULE-004 | web_attack | access.log | external_ip AND suspicious_uri_or_payload | >= 3 attack probes | 10m
